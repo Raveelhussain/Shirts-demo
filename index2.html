@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Menswear Store</title>
+  <style>
+    /* --- RESET & BASE --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      color: #1a1a1a;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* --- HEADER (ALL PAGES) --- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      height: 64px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px; /* Large mobile tap target */
+      height: 44px;
+      border-radius: 8px;
+      color: #1a1a1a;
+      position: relative;
+    }
+
+    .icon-btn:active {
+      background-color: #f3f4f6;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #1a1a1a;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background-color: #111827;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    /* --- SIDE MENU (DRAWER) --- */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 200;
+      display: none;
+    }
+
+    .overlay.open {
+      display: block;
+    }
+
+    .side-menu {
+      position: fixed;
+      top: 0;
+      left: -280px;
+      width: 280px;
+      max-width: 80vw;
+      height: 100%;
+      background-color: #ffffff;
+      z-index: 300;
+      transition: left 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .side-menu.open {
+      left: 0;
+    }
+
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 16px;
+    }
+
+    .menu-section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6b7280;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .menu-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 14px 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #111827;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .menu-link.sub {
+      padding-left: 24px;
+      font-weight: 500;
+    }
+
+    .menu-link:active,
+    .menu-link:hover {
+      background-color: #f3f4f6;
+    }
+
+    /* --- MAIN CONTENT --- */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* --- HOME HERO --- */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 70vh;
+      min-height: 420px;
+      background: #222 url("https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 32px 20px;
+      text-align: center;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.1));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      color: #ffffff;
+      max-width: 480px;
+    }
+
+    .hero-content h1 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-content p {
+      font-size: 1rem;
+      margin-bottom: 20px;
+      opacity: 0.9;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: #111827;
+      color: #ffffff;
+      border: none;
+      padding: 14px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 48px;
+    }
+
+    .btn-primary:active {
+      opacity: 0.9;
+    }
+
+    .btn-light {
+      background-color: #ffffff;
+      color: #111827;
+    }
+
+    /* --- PRODUCT PAGES (SHIRTS & T-SHIRTS) --- */
+    .page-header {
+      padding: 20px 16px 8px;
+    }
+
+    .page-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr; /* 1 column on mobile for huge clear controls */
+      gap: 20px;
+      padding: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .product-card {
+      background-color: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      background-color: #e5e7eb;
+    }
+
+    .product-info {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .product-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #4b5563;
+      margin-bottom: 4px;
+    }
+
+    select,
+    input[type="number"] {
+      width: 100%;
+      height: 44px; /* Big touch-friendly input */
+      padding: 0 10px;
+      font-size: 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background-color: #ffffff;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background-color: #111827;
+      color: #d1d5db;
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 0.9rem;
+      margin-top: 24px;
+    }
+
+    footer p {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER (Appears on ALL pages) -->
+  <header>
+    <!-- Side Menu Button -->
+    <button class="icon-btn" aria-label="Open menu" onclick="toggleMenu(true)">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Website Logo in the Middle -->
+    <a href="#" class="logo" onclick="showPage('home'); return false;">YOUR LOGO</a>
+
+    <!-- User Login & Cart Icons -->
+    <div class="header-right">
+      <button class="icon-btn" aria-label="Account Login" onclick="alert('Login modal / page will go here')">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </button>
+
+      <button class="icon-btn" aria-label="Shopping Cart" onclick="alert('Items in cart: ' + cartCount)">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- SIDE MENU OVERLAY & DRAWER -->
+  <div class="overlay" id="overlay" onclick="toggleMenu(false)"></div>
+  <nav class="side-menu" id="side-menu">
+    <div class="menu-header">
+      <span class="logo">MENU</span>
+      <button class="icon-btn" aria-label="Close menu" onclick="toggleMenu(false)">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="menu-section-title">Men</div>
+    <button class="menu-link sub" onclick="showPage('shirts')">Shirts</button>
+    <button class="menu-link sub" onclick="showPage('tshirts')">T-Shirts</button>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- 1. HOME PAGE -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-content">
+          <h1>Everyday Menswear</h1>
+          <p>Simple, clean shirts and t-shirts built for comfort.</p>
+          <div class="hero-buttons">
+            <button class="btn-primary btn-light" onclick="showPage('shirts')">Shop Shirts</button>
+            <button class="btn-primary btn-light" onclick="showPage('tshirts')">Shop T-Shirts</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SHIRTS PAGE -->
+    <section id="page-shirts" class="page">
+      <div class="page-header">
+        <h2>Men's Shirts</h2>
+      </div>
+      <div class="product-grid">
+
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80" alt="Classic Oxford Shirt" />
+          <div class="product-info">
+            <div class="product-title-row">
+              <span>Classic Oxford Shirt</span>
+              <span>$49</span>
+            </div>
+            <div class="controls-row">
+              <div>
+                <label>Size</label>
+                <select id="shirt1-size">
+                  <option>S</option>
+                  <option selected>M</option>
+                  <option>L</option>
+                  <option>XL</option>
+                </select>
+              </div>
+              <div>
+                <label>Quantity</label>
+                <input type="number" id="shirt1-qty" value="1" min="1" max="20" />
+              </div>
+            </div>
+            <button class="btn-primary" onclick="addToCart('Classic Oxford Shirt', 'shirt1-size', 'shirt1-qty')">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80" alt="White Linen Shirt" />
+          <div class="product-info">
+            <div class="product-title-row">
+              <span>White Linen Shirt</span>
+              <span>$55</span>
+            </div>
+            <div class="controls-row">
+              <div>
+                <label>Size</label>
+                <select id="shirt2-size">
+                  <option>S</option>
+                  <option selected>M</option>
+                  <option>L</option>
+                  <option>XL</option>
+                </select>
+              </div>
+              <div>
+                <label>Quantity</label>
+                <input type="number" id="shirt2-qty" value="1" min="1" max="20" />
+              </div>
+            </div>
+            <button class="btn-primary" onclick="addToCart('White Linen Shirt', 'shirt2-size', 'shirt2-qty')">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. T-SHIRTS PAGE -->
+    <section id="page-tshirts" class="page">
+      <div class="page-header">
+        <h2>Men's T-Shirts</h2>
+      </div>
+      <div class="product-grid">
+
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80" alt="Essential White Tee" />
+          <div class="product-info">
+            <div class="product-title-row">
+              <span>Essential White Tee</span>
+              <span>$25</span>
+            </div>
+            <div class="controls-row">
+              <div>
+                <label>Size</label>
+                <select id="tee1-size">
+                  <option>S</option>
+                  <option selected>M</option>
+                  <option>L</option>
+                  <option>XL</option>
+                </select>
+              </div>
+              <div>
+                <label>Quantity</label>
+                <input type="number" id="tee1-qty" value="1" min="1" max="20" />
+              </div>
+            </div>
+            <button class="btn-primary" onclick="addToCart('Essential White Tee', 'tee1-size', 'tee1-qty')">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80" alt="Heavyweight Black Tee" />
+          <div class="product-info">
+            <div class="product-title-row">
+              <span>Heavyweight Black Tee</span>
+              <span>$29</span>
+            </div>
+            <div class="controls-row">
+              <div>
+                <label>Size</label>
+                <select id="tee2-size">
+                  <option>S</option>
+                  <option selected>M</option>
+                  <option>L</option>
+                  <option>XL</option>
+                </select>
+              </div>
+              <div>
+                <label>Quantity</label>
+                <input type="number" id="tee2-qty" value="1" min="1" max="20" />
+              </div>
+            </div>
+            <button class="btn-primary" onclick="addToCart('Heavyweight Black Tee', 'tee2-size', 'tee2-qty')">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>Your Brand Name</strong></p>
+    <p>Footer info placeholder (e.g., Shipping, Returns, Contact Email)</p>
+    <p>&copy; 2026 All rights reserved.</p>
+  </footer>
+
+  <!-- SIMPLE JS FOR MENU, PAGE SWITCHING & CART COUNT -->
+  <script>
+    let cartCount = 0;
+
+    function toggleMenu(open) {
+      document.getElementById("side-menu").classList.toggle("open", open);
+      document.getElementById("overlay").classList.toggle("open", open);
+    }
+
+    function showPage(pageName) {
+      document.querySelectorAll(".page").forEach((el) => el.classList.remove("active"));
+      document.getElementById("page-" + pageName).classList.add("active");
+      toggleMenu(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function addToCart(productName, sizeId, qtyId) {
+      const size = document.getElementById(sizeId).value;
+      const qty = parseInt(document.getElementById(qtyId).value, 10) || 1;
+      cartCount += qty;
+      document.getElementById("cart-count").textContent = cartCount;
+      alert(`Added ${qty} x ${productName} (Size: ${size}) to cart.`);
+    }
+  </script>
+
+</body>
+</html>
